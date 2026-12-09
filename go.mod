@@ -1,6 +1,6 @@
 module go.einride.tech/backstage
 
-go 1.26.11
+go 1.26.12
 
 require gotest.tools/v3 v3.5.2
 
