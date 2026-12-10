@@ -11,6 +11,7 @@ import (
 	"go.einride.tech/sage/tools/sggolicenses"
 	"go.einride.tech/sage/tools/sggoreleaser"
 	"go.einride.tech/sage/tools/sggosemanticrelease"
+	"go.einride.tech/sage/tools/sggovulncheck"
 	"go.einride.tech/sage/tools/sgmdformat"
 	"go.einride.tech/sage/tools/sgyamlfmt"
 )
@@ -119,4 +120,11 @@ func GoReleaser(ctx context.Context, snapshot bool) error {
 		args = append(args, "--snapshot")
 	}
 	return sggoreleaser.Command(ctx, args...).Run()
+}
+
+// GoVulnCheck runs govulncheck in every Go module of the repo. It is not part
+// of the default target, so a vulnerability without a fix does not block merging.
+func GoVulnCheck(ctx context.Context) error {
+	sg.Logger(ctx).Println("checking Go modules for vulnerabilities...")
+	return sggovulncheck.RunAll(ctx)
 }
